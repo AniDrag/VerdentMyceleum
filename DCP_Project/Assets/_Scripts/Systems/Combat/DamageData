@@ -1,0 +1,30 @@
+public class DamageData
+{
+    public Dictionary<DamageType, float> damageValues { get; private set;} = new();
+    public GameObject source { get; private set; }
+
+    public void DamageData(GameObject pSource)
+    {
+       this.source = pSource;
+    }
+    public void AddDamage(float amount, DamageType type)
+    {
+        if(damageValues.ContainsKey(type))
+        {
+            damageValues[type] += amount;
+        }
+        else
+        {
+            damageValues[type] = amount;
+        }
+    }
+}
+
+public enum DamageType
+{
+    Physical,
+    Fire,
+    Ice,
+    Electric,
+    Poison
+}

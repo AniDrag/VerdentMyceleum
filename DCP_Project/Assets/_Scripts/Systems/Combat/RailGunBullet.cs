@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class RailGunBullet : MonoBehaviour
+public class ExplosiveProjectile : Projectile
 {
     [Header("Explosion")]
     [SerializeField] private float minExplosionRadius = 1f;
@@ -23,7 +23,7 @@ public class RailGunBullet : MonoBehaviour
     private float explosionRadius;
     private bool exploded;
 
-    public void Launch(Vector3 direction, float speed, float charge01)
+    public void Launch(DamageData damageData,Vector3 direction, float speed, float charge01 = 1f)
     {
         explosionRadius = Mathf.Lerp(
             minExplosionRadius,
