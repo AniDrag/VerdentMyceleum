@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ProjectileAbility", menuName = "AniDrag/Abilities/ProjectileAbility")]
-public class AbilityProjectileStrategy : AbilityStrategy
+public class ProjectileAbilityStrategy : AbilityStrategy
 {
     public GameObject projectilePrefab;
     public float speed = 10f;

@@ -5,19 +5,7 @@ public abstract class AbilityStrategy : ScriptableObject
     public abstract void Cast(GameObject user);
 }
 
-[CreateAssetMenu(fileName = "ShieldAbility", menuName = "AniDrag/Abilities/ShieldAbility")]
-public class ShildAbility : AbilityStrategy
-{
-    public GameObject shildPrefab;
-    public float duration = 5f;
-    public override void Cast(GameObject user)
-    {
-        // Implement shield ability logic here
-        Debug.Log($"{user.name} casts Shield Ability!");
-        var shildInstance = Instantiate(shildPrefab, user.transform.position, Quaternion.identity);
-        Destroy(shildInstance, duration);
-    }
-}
+
 
 public class BuffAbilityStrategy : AbilityStrategy
 {
