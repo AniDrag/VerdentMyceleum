@@ -1,5 +1,5 @@
 using System.Diagnostics;
-public enum ActionType
+public enum InputType
 {
     Primary,
     Secondary,
@@ -16,20 +16,24 @@ public enum InputPhase
     Released,
     Canceled
 }
-public class Controller : Monobehaviour
+
+public interface IPlayerInput
+{
+    void InputSignal(InputType pInputType);
+}
+public class Controller : Monobehaviour, IPlayerInput
 {
     private Weapon weapon;
     private GameObject owner;
+    // well use uitys input system here
     void Update()
     {
-        if(Input.GetKeyDown("Mouse 0"))
-        {
-            weapon.InputSignal(owner, ActionType.Primary, InputPhase.Pressed);
-        }
-        if(Input.GetKeyDown("Mouse 1"))
-        {
-            weapon.InputSignal(owner, ActionType.Secondary, InputPhase.Pressed);
-        }
+        weapon.
+    }
+
+    public void InputSignal(InputType pInputType)
+    {
+        Weapon.InputSignal(pInputType);
     }
 }
 
@@ -37,7 +41,7 @@ public class Weapon : ScriptableObject
 {
     [field:SerializeField] public string weaponName;
     [field: SerializeField] private List<ActionSet> actionSets;
-    private Deictionary<ActionType, ActionStrategy> currentActionSet;
+    private Deictionary<InputType, ActionStrategy> currentActionSet;
 
     private int swapCount = 0;
     private void Awake() {
@@ -52,9 +56,9 @@ public class Weapon : ScriptableObject
             currentActionSet.Add(strategy.strategyType, strategy);
         }
     }
-    public void InputSignal(GameObject owner, ActionType actionType, InputPhase phase)
+    public void InputSignal(GameObject owner, InputType actionType, InputPhase phase)
     {
-        currentActionSet[actionType].ActionTrigger(phase);
+        currentActionSet[actionType].HandelSignal();
     }
 }
 
@@ -67,7 +71,7 @@ public class ActionSet
 [CreateAssetMenu(fileName = "Trigger Strategy", menuName = "AniDrag/Weapon/TriggerStrategie", order = 0)]
 public class TriggerStrategy : ScruptableObject
 {
-     [field: SerializeField] public ActionType StrategyType { get; private set; }
+     [field: SerializeField] public InputType StrategyType { get; private set; }
     [field: SerializeField] public ActionStrategy Action { get; private set; }
 
     public abstract void ActionTrigger(GameObject pOwner, InputPhase pPhase);

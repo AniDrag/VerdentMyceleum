@@ -1,6 +1,6 @@
 public class DamageData
 {
-    public Dictionary<DamageType, float> damageValues { get; private set;} = new();
+    public Dictionary<DamageType, float> damageValues { get; private set;} = new Dictionary<DamageType, float>();
     public GameObject source { get; private set; }
 
     public void DamageData(GameObject pSource)

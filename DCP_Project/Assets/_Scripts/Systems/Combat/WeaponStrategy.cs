@@ -150,6 +150,7 @@ public class ChargedWeaponRuntimeStrategy : MonoBehaviour
         float charge01 =GetCharge01();
 
         ResetCharge();
+        
         Fire(pUser, charge01);
     }
 #region  Private API

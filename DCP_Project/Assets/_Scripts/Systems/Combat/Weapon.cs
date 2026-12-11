@@ -22,7 +22,7 @@ public class Weapon : ScriptableObject
 
     private void SetupEnjectors()
     {
-        foreach (WeaponStrategy entry in strategiesList)
+        foreach (WeaponStrategyEntry entry in strategiesList)
         {
             strategies.Add(entry.strategyType, entry.strategy.Build(owner, damageTransforms ));
             entry.strategy.Setup(this);
